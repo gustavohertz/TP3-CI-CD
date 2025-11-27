@@ -1,0 +1,1 @@
+![Status do Build](https://github.com/gustavohertz/TP3-CI-CD/actions/workflows/hello.yml/badge.svg)

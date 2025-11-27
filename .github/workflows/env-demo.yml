@@ -1,0 +1,13 @@
+name: Environment Demo
+
+on: workflow_dispatch # Permite rodar manualmente para teste
+
+env:
+  DEPLOY_ENV: staging
+
+jobs:
+  display-env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar Ambiente
+        run: echo "O ambiente atual é $DEPLOY_ENV"

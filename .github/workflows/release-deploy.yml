@@ -1,0 +1,12 @@
+name: Deploy on Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executar Deploy
+        run: echo "Deploy realizado com sucesso"

@@ -1,0 +1,41 @@
+name: Integrated Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Define o ambiente para gerenciar regras de proteção e secrets específicas
+    environment: production
+
+    env:
+      # Exemplo de lógica simples para definir ambiente
+      TARGET_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }} # Secret configurada no repo
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Autenticação (Simulada)
+        run: |
+          if [ -z "$DB_PASSWORD" ]; then
+            echo "Erro: Senha do DB não encontrada!"
+            exit 1
+          fi
+          echo "Autenticado com credenciais seguras."
+
+      - name: Deploy Script
+        run: |
+          echo "Iniciando deploy no ambiente: $TARGET_ENV"
+          
+          if [ "$TARGET_ENV" == "production" ]; then
+            echo "Deploy em PROD concluído com sucesso!"
+          elif [ "$TARGET_ENV" == "staging" ]; then
+             echo "Deploy em STAGING concluído."
+          else
+             echo "Ambiente de desenvolvimento atualizado."
+          fi
